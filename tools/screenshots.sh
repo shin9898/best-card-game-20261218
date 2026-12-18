@@ -5,7 +5,7 @@
 set -eu
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-WORK="$(mktemp -d)"
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/lanternfall.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$ROOT/screenshots"
 for pair in 1-title:title 2-duel:play 3-victory:win 4-defeat:loss; do
